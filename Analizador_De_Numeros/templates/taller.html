@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: #0f0f11;
+            color: #e8e6e1;
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+            margin: 0;
+        }
+
+        form {
+            background: #1a1a1f;
+            border: 1px solid #2e2e38;
+            border-radius: 12px;
+            padding: 2rem 2.5rem;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #7a7a8c;
+            margin-bottom: 0.5rem;
+            font-family: 'DM Mono', monospace;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            box-sizing: border-box;
+            background: #0f0f11;
+            border: 1px solid #2e2e38;
+            border-radius: 6px;
+            color: #e8e6e1;
+            font-family: 'DM Mono', monospace;
+            font-size: 14px;
+            padding: 10px 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        input[type="text"]:focus { border-color: #6c63ff; }
+        input[type="text"]::placeholder { color: #3e3e4e; }
+
+        button[type="submit"] {
+            background: #6c63ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Syne', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 10px 28px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            text-transform: uppercase;
+        }
+
+        button[type="submit"]:hover { background: #8b84ff; }
+        button[type="submit"]:active { transform: scale(0.97); }
+
+        hr {
+            border: none;
+            border-top: 1px solid #2e2e38;
+            margin: 1.5rem 0;
+        }
+
+        h3 {
+            font-family: 'DM Mono', monospace;
+            font-size: 15px;
+            color: #6c63ff;
+            margin: 0 0 1rem;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        li {
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            color: #b0afc8;
+            background: #13131a;
+            border: 1px solid #2e2e38;
+            border-radius: 6px;
+            padding: 8px 14px;
+        }
+
+        li b { color: #e8e6e1; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <form method="POST">
+        <label>Numero y un espacio y mas numeros</label>
+        {% csrf_token %}
+        <input type="text" name="numeros" placeholder="Ej: 20 30 40 50">
+        <button type="submit">Guardar</button>
+    </form>
+
+    <hr>
+    {% if resultado is not None %}
+        {% if resultado|title == resultado %}
+            <h3 style="color: rgb(16, 33, 223);">{{resultado}}</h3>
+
+        {% else %}
+            <ul>
+                <li><b>Lista Original:</b> {{resultado.Numeros}}</li>
+                <li><b>Suma Total:</b> {{ resultado.Suma }}</li>
+                <li><b>Promedio:</b> {{ resultado.Promedio }}</li>
+                <li><b>Número Mayor:</b> {{ resultado.Mayor }}</li>
+                <li><b>Número Menor:</b> {{ resultado.Menor }}</li>
+                <li><b>Pares Encontrados:</b> {{ resultado.Pares }}</li>
+                <li><b>Impares Encontrados:</b> {{ resultado.Impares }}</li>
+                <li><b>Cuadrados:</b> {{ resultado.Cuadrados }}</li>
+                <li><b>Mayores a 10 y menores a 100</b>: {{ resultado.MenorA}}</li>
+            </ul>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
